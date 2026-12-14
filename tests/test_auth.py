@@ -68,6 +68,17 @@ def test_duplicate_email_and_invalid_login_rejected(client: TestClient) -> None:
     assert bad_login.status_code == 401
 
 
+def test_root_and_health_endpoints(client: TestClient) -> None:
+    """Root and health endpoints are publicly reachable for live deployment checks."""
+    root_resp = client.get("/")
+    assert root_resp.status_code == 200
+    assert root_resp.json()["status"] == "ok"
+
+    health_resp = client.get("/health")
+    assert health_resp.status_code == 200
+    assert health_resp.json()["status"] == "ok"
+
+
 def test_protected_apis_require_valid_jwt(client: TestClient) -> None:
     """All course, enrollment, and profile APIs reject missing or tampered JWTs."""
     endpoints = [

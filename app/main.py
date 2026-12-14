@@ -45,6 +45,17 @@ app.include_router(courses_router)
 app.include_router(enrollments_router)
 
 
+@app.get("/", tags=["Health"])
+def root() -> dict[str, str]:
+    """Root endpoint confirming the API is live and linking to Swagger docs."""
+    return {
+        "message": "Course Enrollment Management System API (FSD-23)",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 @app.get("/health", tags=["Health"])
 def health_check() -> dict[str, str]:
     """Simple healthcheck endpoint for deployment verification."""
