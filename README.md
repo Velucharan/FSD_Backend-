@@ -1,7 +1,7 @@
-# Course Enrollment Management System — Backend (FSD-23)
+# Course Enrollment Management System (FSD-23)
 
 ## Project Overview
-A RESTful backend service for the **Course Enrollment Management System (FSD-23)**. It allows **Instructors** to create and manage courses with start dates and view enrolled students, and allows **Students** to browse available courses, enroll before or on the course start date, and track their enrollment status.
+A full-stack **Course Enrollment Management System (FSD-23)** built with a FastAPI + SQLAlchemy backend and a React + TypeScript + Vite frontend. It allows **Instructors** to create and manage courses with start dates and view enrolled students, and allows **Students** to browse available courses, enroll before or on the course start date, and track their enrollment status.
 
 Key capabilities:
 - **Database-backed persistence** using SQLAlchemy ORM (SQLite for local development, PostgreSQL-ready for production via `DATABASE_URL`).
@@ -12,12 +12,19 @@ Key capabilities:
 ---
 
 ## Tech Stack Used
+### Backend
 - **Language**: Python 3.13
 - **Web Framework**: FastAPI (`0.115.6`) + Uvicorn (`0.34.0`)
 - **ORM & Database**: SQLAlchemy (`2.0.36`) with SQLite (local) / PostgreSQL (production)
 - **Validation & Settings**: Pydantic v2 (`2.10.4`) + `pydantic-settings` (`2.7.1`)
 - **Authentication & Security**: `PyJWT` (`2.10.1`) + `bcrypt` (`4.2.1`)
 - **Testing**: `pytest` (`8.3.4`) + `httpx` (`0.28.1`)
+
+### Frontend (`frontend/`)
+- **Framework**: React 18 + TypeScript + Vite
+- **Routing & RBAC Guards**: `react-router-dom` v7
+- **Icons & Styling**: `lucide-react` + responsive custom CSS design system
+- **API Integration**: Typed Fetch client configured via `VITE_API_BASE_URL`
 
 ---
 
@@ -37,6 +44,7 @@ All endpoints under `/api/courses` and `/api/enrollments`, plus `/api/auth/me`, 
 ### Health Check
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
+| `GET` | `/` | Public | Root metadata route linking to `/docs` and `/health` |
 | `GET` | `/health` | Public | Service health check |
 
 ### Authentication (`/api/auth`)
@@ -139,10 +147,27 @@ FSD_Backend-/
 │   ├── test_auth.py
 │   ├── test_courses.py
 │   └── test_enrollments.py
+├── frontend/
+│   ├── src/
+│   │   ├── components/        # AppShell, ProtectedRoute, modals, badges
+│   │   ├── context/           # AuthContext, ToastContext
+│   │   ├── lib/               # Typed API client & date/format helpers
+│   │   ├── pages/             # Login, Register, Student & Instructor views
+│   │   ├── types/             # TypeScript API interfaces
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vercel.json
+│   └── vite.config.ts
 ├── .env.example
 ├── .gitignore
 ├── Procfile
 ├── README.md
+├── render.yaml
 └── requirements.txt
 ```
 
@@ -197,8 +222,18 @@ FSD_Backend-/
    pytest -v
    ```
 
+7. **Run the frontend locally** (in a separate terminal)
+   ```bash
+   cd frontend
+   npm install
+   cp .env.example .env
+   npm run dev
+   ```
+   - Frontend URL: `http://localhost:5173`
+   - Ensure `VITE_API_BASE_URL` in `frontend/.env` points to your running backend (`http://127.0.0.1:8000` locally, or your deployed backend URL in production).
+
 ---
 
 ## Live Frontend and Backend Links
-- **Live Backend URL**: _Pending deployment (ready for Render / Railway via `Procfile`)_
-- **Live Frontend URL**: _Pending deployment (frontend repository/service not included in this backend repository)_
+- **Live Backend URL**: _Pending deployment (ready for Render Blueprint via `render.yaml` / `Procfile`)_
+- **Live Frontend URL**: _Pending deployment (ready for Vercel / Netlify / Render Static Site via `frontend/vercel.json`)_
