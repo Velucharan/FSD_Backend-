@@ -235,5 +235,8 @@ FSD_Backend-/
 ---
 
 ## Live Frontend and Backend Links
-- **Live Backend URL**: _Pending deployment (ready for Render Blueprint via `render.yaml` / `Procfile`)_
-- **Live Frontend URL**: _Pending deployment (ready for Vercel / Netlify / Render Static Site via `frontend/vercel.json`)_
+- **Live Frontend URL**: [https://fsd-backend-kappa.vercel.app](https://fsd-backend-kappa.vercel.app)
+- **Live Backend URL**: [https://fsd-23-course-enrollment-api.onrender.com](https://fsd-23-course-enrollment-api.onrender.com)
+- **Swagger API Docs**: [https://fsd-23-course-enrollment-api.onrender.com/docs](https://fsd-23-course-enrollment-api.onrender.com/docs)
+- **Health Check**: [https://fsd-23-course-enrollment-api.onrender.com/health](https://fsd-23-course-enrollment-api.onrender.com/health)
+- **GitHub Repository**: [https://github.com/Velucharan/FSD_Backend-](https://github.com/Velucharan/FSD_Backend-)
